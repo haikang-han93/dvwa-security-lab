@@ -1,0 +1,22 @@
+POST /vulnerabilities/upload/ HTTP/1.1
+Host: 127.0.0.1:8081
+Content-Type: multipart/form-data; boundary=----dvwa-lab-boundary
+
+------dvwa-lab-boundary
+Content-Disposition: form-data; name="MAX_FILE_SIZE"
+
+100000
+------dvwa-lab-boundary
+Content-Disposition: form-data; name="uploaded"; filename="test.php"
+Content-Type: application/x-php
+
+<?php echo 'upload-ok'; ?>
+------dvwa-lab-boundary
+Content-Disposition: form-data; name="Upload"
+
+Upload
+------dvwa-lab-boundary--
+
+# 脱敏请求示例。
+# Cookie、Referer、User-Agent 等个人环境字段已省略。
+# 访问上传后的文件可返回 upload-ok；测试文件不包含真实 webshell 功能。

